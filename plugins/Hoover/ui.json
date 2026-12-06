@@ -1,69 +1,74 @@
 {
-  "kit": "amber",
+  "kit": "mono",
   "qlinkGroups": "rows",
   "pages": [
     {
       "name": "OSC",
+      "background": "bg_osc.png",
       "controls": [
-        { "param": "Saw Level",  "widget": "fader" },
-        { "param": "Detune",     "widget": "knob" },
-        { "param": "Sub Level",  "widget": "fader" },
-        { "param": "Pulse Lvl",  "widget": "fader" },
+        { "param": "Saw Level", "widget": "fader" },
+        { "param": "Detune", "widget": "knob" },
+        { "param": "Sub Level", "widget": "fader" },
+        { "param": "Pulse Lvl", "widget": "fader" },
         { "param": "PulseWidth", "widget": "knob" },
-        { "param": "PWM Depth",  "widget": "knob" },
-        { "param": "Noise",      "widget": "fader" },
+        { "param": "PWM Depth", "widget": "knob" },
+        { "param": "Noise", "widget": "fader" },
         "empty"
       ]
     },
     {
       "name": "PITCH",
+      "background": "bg_pitch.png",
       "controls": [
         { "param": "Pitch Bend", "widget": "knob", "polarity": "bipolar" },
-        { "param": "Bend Time",  "widget": "knob" },
-        { "param": "Glide",      "widget": "knob" },
-        { "param": "Bend Rng",   "widget": "knob" }
+        { "param": "Bend Time", "widget": "knob" },
+        { "param": "Glide", "widget": "knob" },
+        { "param": "Bend Rng", "widget": "knob" }
       ]
     },
     {
       "name": "FILTER",
+      "background": "bg_filter.png",
       "controls": [
-        { "param": "Cutoff",    "widget": "knob" },
-        { "param": "Reso",      "widget": "knob" },
-        { "param": "Env Amt",   "widget": "knob", "polarity": "bipolar" },
-        { "param": "Drive",     "widget": "knob" },
-        { "param": "F Attack",  "widget": "fader" },
-        { "param": "F Decay",   "widget": "fader" },
+        { "param": "Cutoff", "widget": "knob" },
+        { "param": "Reso", "widget": "knob" },
+        { "param": "Env Amt", "widget": "knob", "polarity": "bipolar" },
+        { "param": "Drive", "widget": "knob" },
+        { "param": "F Attack", "widget": "fader" },
+        { "param": "F Decay", "widget": "fader" },
         { "param": "F Sustain", "widget": "fader" },
         { "param": "F Release", "widget": "fader" }
       ]
     },
     {
       "name": "AMP",
+      "background": "bg_amp.png",
       "controls": [
-        { "param": "Attack",  "widget": "fader" },
-        { "param": "Decay",   "widget": "fader" },
+        { "param": "Attack", "widget": "fader" },
+        { "param": "Decay", "widget": "fader" },
         { "param": "Sustain", "widget": "fader" },
         { "param": "Release", "widget": "fader" }
       ]
     },
     {
       "name": "OUT",
+      "background": "bg_out.png",
       "controls": [
-        { "param": "Chorus",    "widget": "fader" },
-        { "param": "Chr Rate",  "widget": "knob" },
+        { "param": "Chorus", "widget": "fader" },
+        { "param": "Chr Rate", "widget": "knob" },
         { "param": "Chr Depth", "widget": "knob" },
-        { "param": "Spread",    "widget": "knob" },
-        { "param": "LFO Rate",  "widget": "knob" },
-        { "param": "Vibrato",   "widget": "knob" },
+        { "param": "Spread", "widget": "knob" },
+        { "param": "LFO Rate", "widget": "knob" },
+        { "param": "Vibrato", "widget": "knob" },
         { "param": "Wheel Vib", "widget": "knob" },
-        { "param": "Volume",    "widget": "fader" }
+        { "param": "Volume", "widget": "fader" }
       ]
     }
   ],
   "style": {
-    "background": "ff161414",
-    "accent": "ffff8a1e",
+    "background": "ff131313",
+    "accent": "ffec5a2b",
     "text": "ffffffff",
-    "muted": "ff7a7470"
+    "muted": "ffa8a8a8"
   }
 }
