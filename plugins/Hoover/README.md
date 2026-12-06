@@ -43,7 +43,8 @@ An 80s polysynth front panel in the spirit of the Alpha Juno-2: black panel,
 white silkscreen section frames, a green 16 × 2 dot-matrix LCD and LED row
 showing the current page, a ribbed data dial, printed envelope and pitch-bend
 diagrams, ribbed knobs and slider-cap faders. (An homage; no Roland logos or
-artwork are used.)
+artwork are used.) Along the bottom of every page: *"Shout out to Eric Persing,
+who was the originator of the Alpha Juno sound that this is based upon."*
 
 ![skin preview](skin/preview.png)
 
