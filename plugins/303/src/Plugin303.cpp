@@ -239,6 +239,24 @@ public:
                                  {kSteps, 8}, {kRate, 0}, {kDrive, 20}}, kPatternHypno);
         program("Init Pattern", {{kCutoff, 800}, {kReso, 50}, {kEnvMod, 50}, {kDecay, 600}, {kAccent, 50},
                                  {kDrive, 0}}, kPatternInit);
+
+        // Style presets (v1.1): original patterns in the spirit of famous acid players, not transcriptions.
+        // Josh Wink style: one note hammered in 16ths, resonance near self-oscillation, a long decay to sweep.
+        program("Wink Rise",    {{kCutoff, 220}, {kReso, 95}, {kEnvMod, 80}, {kDecay, 1800}, {kAccent, 75},
+                                 {kDrive, 35}, {kSlideTime, 60}}, kPatternWinkRise);
+        program("Wink Bounce",  {{kWave, 1}, {kCutoff, 500}, {kReso, 76}, {kEnvMod, 55}, {kDecay, 600}, {kAccent, 70},
+                                 {kDrive, 15}, {kSwing, 56}}, kPatternWinkBounce);
+        // Joey Beltram style: hard, distorted, minimal and relentless.
+        program("Beltram Drive", {{kCutoff, 380}, {kReso, 88}, {kEnvMod, 75}, {kDecay, 300}, {kAccent, 95},
+                                 {kDrive, 85}, {kVolume, -10}}, kPatternBeltramDrive);
+        program("Beltram Rush", {{kCutoff, 500}, {kReso, 90}, {kEnvMod, 70}, {kDecay, 450}, {kAccent, 85},
+                                 {kDrive, 65}, {kVolume, -9}}, kPatternBeltramRush);
+        // Classic late-80s Chicago acid: loose swing, long slides, ties.
+        program("Chicago Jack", {{kCutoff, 600}, {kReso, 82}, {kEnvMod, 60}, {kDecay, 1000}, {kAccent, 65},
+                                 {kDrive, 5}, {kSlideTime, 70}, {kSwing, 58}, {kVolume, -5}}, kPatternChicago);
+        // A 12-step triplet loop that rolls against the beat.
+        program("Triplet Acid", {{kCutoff, 450}, {kReso, 85}, {kEnvMod, 65}, {kDecay, 800}, {kAccent, 70},
+                                 {kDrive, 25}, {kRate, 2}, {kSteps, 12}}, kPatternTriplet);
     }
 
     // ----- lifecycle --------------------------------------------------------------------------
@@ -320,7 +338,9 @@ public:
 private:
     // ----- patterns used by the programs (text, see parsePattern) -------------------------------
     static const std::vector<const char*> kPatternSquelch, kPatternRubber, kPatternScream,
-                                          kPatternSlide, kPatternHypno, kPatternInit;
+                                          kPatternSlide, kPatternHypno, kPatternInit,
+                                          kPatternWinkRise, kPatternWinkBounce, kPatternBeltramDrive,
+                                          kPatternBeltramRush, kPatternChicago, kPatternTriplet;
 
     void program(const char* name, std::initializer_list<std::pair<int, float>> sound,
                  const std::vector<const char*>& pattern)
@@ -705,5 +725,17 @@ const std::vector<const char*> Plugin303::kPatternHypno = {
     "C1 A", "C2 S", "C1", "G1", "C1 A", "D#1 S", "C1", "C2", "C1 A", "C2 S", "C1", "G1", "C1 A", "D#1 S", "C1", "C2"};
 const std::vector<const char*> Plugin303::kPatternInit = {
     "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1", "C1"};
+const std::vector<const char*> Plugin303::kPatternWinkRise = {
+    "C1 A", "C1", "C1", "C1 S", "C2", "C1", "C1 A", "C1", "C1", "C1 S", "D#1", "C1", "C1 A", "C1", "C2 S", "C1"};
+const std::vector<const char*> Plugin303::kPatternWinkBounce = {
+    "C1 A", "-", "C1", "C2 S", "D#1", "-", "C1 A", "G0", "-", "C1", "A#0 S", "C1", "C1 A", "-", "D#1 S", "F1"};
+const std::vector<const char*> Plugin303::kPatternBeltramDrive = {
+    "C1 A", "C1", "C1 A", "C1", "C1 A", "C1", "C1", "C1 A", "C1", "C1 A", "C1", "C1", "C1 A", "C1", "C#1 S", "C1"};
+const std::vector<const char*> Plugin303::kPatternBeltramRush = {
+    "C1 A", "C2", "C1", "C#2 S", "C1", "G1", "C1 A", "C2", "C1", "C#1", "C1 A", "D#2 S", "C2", "C1", "G1 A", "C2"};
+const std::vector<const char*> Plugin303::kPatternChicago = {
+    "C1", "C1 S", "C2", "~", "A#0 S", "C1", "-", "C1 A", "D#1 S", "F1", "~", "C1", "G0 S", "C1", "C2 A", "-"};
+const std::vector<const char*> Plugin303::kPatternTriplet = {
+    "C1 A", "C1", "G1", "C1 A", "C2 S", "A#1", "C1 A", "C1", "D#1 S", "F1 A", "C1", "G1", "C1", "C1", "C1", "C1"};
 
 MPC_PLUGIN_ENTRY(Plugin303)

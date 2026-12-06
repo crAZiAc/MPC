@@ -124,6 +124,23 @@ Each program is a sound plus a pattern.
 5. **Hypno 8ths**: square, 8 steps at 1/8: a hypnotic loop.
 6. **Init Pattern**: sixteen plain C1 notes, a clean start for your own pattern.
 
+Style programs: original patterns written in the spirit of famous acid players.
+They are not transcriptions of their records, and the artists have nothing to do
+with this plugin.
+
+7. **Wink Rise**: Josh Wink style. One note hammered in 16ths with the resonance
+   near self-oscillation and a long decay. Ride **Cutoff** and **Env Mod** for
+   the slow, screaming build.
+8. **Wink Bounce**: Josh Wink style, the playful side: square wave, swung,
+   syncopated octave jumps.
+9. **Beltram Drive**: Joey Beltram style. Hard, heavily driven, almost one
+   note, with accents doing the work.
+10. **Beltram Rush**: Joey Beltram style. Relentless 16ths with a dark
+    Phrygian flat second, octave jumps and drive.
+11. **Chicago Jack**: classic late-80s Chicago acid. Loose swing, long slides
+    and ties.
+12. **Triplet Acid**: a 12-step 1/16T loop that rolls against the beat.
+
 ## Status / honesty
 
 - Implemented: the full voice (VCO, ladder VCF with envelope, VEG, accent with
