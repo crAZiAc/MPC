@@ -1,10 +1,52 @@
 MPC Plugin SDK
 ==============
 
-> **crAZiAc's copy of the MPC Plugin SDK.** My plugins live in [plugins/](plugins/)
-> (start with [Hoover](plugins/Hoover/)); that README also explains how to make new
-> effects and instruments here. The SDK itself is by inMusic Brands, Inc. (MIT):
+> **crAZiAc's copy of the MPC Plugin SDK.** My plugins live in [plugins/](plugins/);
+> that README also explains how to make new effects and instruments here. The SDK
+> itself is by inMusic Brands, Inc. (MIT):
 > https://github.com/inmusic-software/mpc-plugin-builder-sdk
+
+## crAZiAc instruments
+
+Two instruments made with this SDK, ready to build and install on an MPC.
+
+| Instrument | What it is |
+|---|---|
+| **[Hoover](plugins/Hoover/)** | The Roland Alpha Juno "What the..." rave Hoover, as heard on Human Resources' *Dominator* and Joey Beltram's *Mentasm*. 6 voices, each with 3 detuned saws, a PWM pulse and a sub. A pitch bend sweeps into every note, with glide, a resonant filter with its own envelope, and a wide stereo chorus. 5 presets. The skin is an Alpha Juno-2 style panel with an LCD, LEDs and a data dial, plus a shout-out to Eric Persing, who created the original sound. |
+| **[303](plugins/303/)** | A Roland TB-303 style acid bass line. The mono voice has a saw or square oscillator, a squelchy 4-pole ladder filter, Env Mod, Decay, an accent that builds up on runs of accents, slide and drive. It has its own 16-step sequencer (Note / Tie / Rest, accent and slide per step), locked to the MPC transport, or you can play it from pads. A WRITE page adds step recording from pads, a random pattern generator and pattern shift. 12 presets, including Josh Wink and Joey Beltram style patterns. The skin is a silver bass-box panel. |
+
+<table>
+  <tr>
+    <td><a href="plugins/Hoover/"><img src="plugins/Hoover/skin/preview.png" alt="Hoover skin" width="420"></a></td>
+    <td><a href="plugins/303/"><img src="plugins/303/skin/preview.png" alt="303 skin" width="420"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><b>Hoover</b></td>
+    <td align="center"><b>303</b></td>
+  </tr>
+</table>
+
+**Build and install:**
+
+```
+python tools/build.py plugins/Hoover
+python tools/build.py plugins/303
+```
+
+Copy `plugins/<Name>/build/crAZiAc - VST - <Name>/` into a `VST2 Plugins` folder on
+a drive the MPC can read, then restart the MPC so it rescans. You can also send it over
+the network: `python tools/mpc_remote.py <MPC IP address> add plugins/<Name> --drive <n>`.
+Both need MPC OS **3.10.1 or later** with **External Plugin Support** on (Preferences →
+Enhancements (Beta) → Enable Enhancements and External Plugin Support). They are
+instruments, so they do not run on the MPC Sample. Each plugin's own README covers its
+controls, presets and skin.
+
+The plugins are MIT licensed by crAZiAc ([plugins/LICENSE](plugins/LICENSE)). They are
+homages: no Roland samples, code, logos or artwork are used. The style presets are
+original patterns, not transcriptions, and the artists named have nothing to do with
+these plugins.
+
+---
 
 ![Akai Professional](docs/akaipro.png)
 
