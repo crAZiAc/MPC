@@ -689,9 +689,7 @@ def tab_component(page, style):
                 children.append(entry("%s seg %d" % (ctl.param.name, ci), "Label",
                                       label_data("Text", style["text"], 22.0, "horizontallyCentred verticallyCentred", choice),
                                       "%d %d %d 40" % (SLOT_X[col] + x, SLOT_Y[row] + 54, width),
-                                      # "Show": a caption has no data model of its own, so with "Hide" the MPC
-                                      # treats it as invalid and never draws it (static "text" labels do the same).
-                                      "No", "Show", "Always", invalidating=invalidating))
+                                      "No", "Hide", "Always", invalidating=invalidating))
     return component_definition([], children, style["background"], bg_image=page.background)
 
 
