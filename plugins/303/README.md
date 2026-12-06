@@ -40,6 +40,42 @@ slides and ties sound on a 303.
   sequencer. The last note pressed wins. Notes that **overlap** slide, and
   velocity at or above **Acc Vel** (default 100) plays an accent.
 
+## Writing patterns the easy way (WRITE page)
+
+- **Step Rec**: turn it on and play pads or keys. Each note goes into the next
+  step and **Rec Step** moves on, wrapping after the last step. Turning Step Rec
+  on starts at step 1; turn **Rec Step** to jump to another step.
+  - Hit hard (velocity at or above **Acc Vel**) for an **accent**.
+  - Keep the previous pad held while you play the next one to put a **slide**
+    on the previous step.
+  - The **Rest** and **Tie** buttons write a rest or a tie and move on.
+  - You hear each note as you enter it. The pattern does not run while Step Rec
+    is on. Notes outside C0–C4 fold into that range.
+- **Generate** writes a new random acid line on every press, starting from C1.
+  The key you play still transposes it. Set **Scale** (Minor, Phrygian, Dorian,
+  Blues, Min Penta, Chromatic), **Density** (notes vs rests), **Range** (1 or 2
+  octaves), **Acc Prob** and **Slide Prob** before you press it.
+- **Shift <** and **Shift >** move the whole pattern (the first **Steps** steps)
+  one step left or right.
+
+The 303 writes these into its own step parameters, so the result is saved with
+the project like a hand-made pattern. If a step page does not refresh straight
+away on the MPC, switch to another page and back.
+
+## Getting the notes into an MPC sequence
+
+A plugin cannot send MIDI to the MPC, so the 303 cannot record its notes into an
+MPC track itself. Two ways around that:
+
+- **MPC 3.11 Pitch to MIDI** (beta): the 303 is monophonic, which is what Pitch
+  to MIDI handles. Resample the 303's audio and transcribe the sample to MIDI
+  (or use realtime Pitch to MIDI, if your MPC can route the track's audio into
+  it). For the cleanest pitch detection, transcribe with low Resonance and Drive.
+  Accents and slides come out as velocity and timing at best, not as exact 303
+  steps.
+- **Play it from the MPC instead**: write the line in an MPC sequence in MIDI
+  mode (overlap = slide, velocity at or above Acc Vel = accent).
+
 Programming tip: put Accent on the first step of a group and Slide on the step
 *before* the note you want to glide into. A Rest straight after a Slide step
 cuts the slide short.
@@ -48,6 +84,7 @@ cuts the slide short.
 
 - **VOICE**: Cutoff, Resonance, Env Mod, Decay · Tuning, Waveform, Accent, Volume · Drive, Slide Time, Acc Vel
 - **SEQ**: Play Mode, Steps, Rate, Swing
+- **WRITE**: Step Rec, Rec Step, Rest, Tie · Generate, Scale, Density, Range · Acc Prob, Slide Prob, Shift <, Shift >
 - **1-4**, **5-8**, **9-12**, **13-16**: one row per step: Note, Mode, Accent, Slide
 
 Parameter **0 is Volume** (the host nudges it harmlessly on load). The 16 steps
@@ -92,7 +129,8 @@ Each program is a sound plus a pattern.
 - Implemented: the full voice (VCO, ladder VCF with envelope, VEG, accent with
   build-up, slide), drive, the 16-step sequencer with note / tie / rest, accent,
   slide, length, rate, swing, transport sync, hold-to-play and key transpose,
-  and MIDI mode with overlap slide and velocity accent.
+  MIDI mode with overlap slide and velocity accent, step recording from pads
+  or keys, a random pattern generator and pattern shift.
 - Different from a real TB-303: the original's step-entry workflow (pitch mode
   and time mode, tap-write) is replaced by one page of four controls per step.
   There is one pattern per program, not banks of patterns, and no pattern

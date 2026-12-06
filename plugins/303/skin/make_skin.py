@@ -66,6 +66,8 @@ PAGES = [
      "rows": ["VCF  \u00b7  FILTER ENVELOPE", "VCO  \u00b7  ACCENT  \u00b7  VOLUME", "DRIVE  \u00b7  SLIDE  \u00b7  MIDI"],
      "plate": (2, 3), "band": 476},
     {"key": "seq", "name": "SEQ", "rows": ["SEQUENCER"], "band": 330, "seqband": True},
+    {"key": "write", "name": "WRITE",
+     "rows": ["STEP RECORD", "PATTERN GENERATOR", "GENERATOR  ·  SHIFT PATTERN"], "band": 476, "writeband": True},
 ] + [
     {"key": "steps%d" % (p + 1), "name": "%d-%d" % (4 * p + 1, 4 * p + 4),
      "rows": ["STEP %d" % (4 * p + r + 1) for r in range(4)], "downbeat": True}
@@ -253,6 +255,15 @@ def band(d, page):
         step_lane(d, 640, 500)
         draw_text(d, sc(640), sc(590), "EACH STEP:  NOTE  \u00b7  NOTE / TIE / REST  \u00b7  ACCENT  \u00b7  SLIDE",
                   font(sc(13), "SemiBold"), (170, 170, 172), sc(1.5))
+    elif page.get("writeband"):
+        name_plate(d, 40, y0 + 34, big=False)
+        f_h, f_t = font(sc(14), "Bold"), font(sc(13), "SemiBold")
+        grey = (170, 170, 172)
+        draw_text(d, sc(640), sc(y0 + 30), "STEP REC", f_h, RED, sc(3))
+        draw_text(d, sc(640), sc(y0 + 54), "EACH NOTE YOU PLAY FILLS THE NEXT STEP", f_t, grey, sc(1.5))
+        draw_text(d, sc(640), sc(y0 + 76), "HIT HARD = ACCENT  ·  HOLD + PLAY NEXT = SLIDE", f_t, grey, sc(1.5))
+        draw_text(d, sc(640), sc(y0 + 98), "REST / TIE BUTTONS WRITE A REST / TIE", f_t, grey, sc(1.5))
+        draw_text(d, sc(640), sc(y0 + 120), "GENERATE: A NEW RANDOM LINE EVERY PRESS", f_t, grey, sc(1.5))
     else:
         name_plate(d, 40, y0 + 34, big=False)
         keyboard(d, 820, y0 + 36)

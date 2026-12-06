@@ -77,6 +77,61 @@
       ]
     },
     {
+      "name": "WRITE",
+      "background": "bg_write.png",
+      "controls": [
+        {
+          "param": "Step Rec",
+          "widget": "switch"
+        },
+        {
+          "param": "Rec Step",
+          "widget": "knob"
+        },
+        {
+          "param": "Rest",
+          "widget": "switch"
+        },
+        {
+          "param": "Tie",
+          "widget": "switch"
+        },
+        {
+          "param": "Generate",
+          "widget": "switch"
+        },
+        {
+          "param": "Scale",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Density",
+          "widget": "knob"
+        },
+        {
+          "param": "Range",
+          "widget": "switch"
+        },
+        {
+          "param": "Acc Prob",
+          "widget": "knob"
+        },
+        {
+          "param": "Slide Prob",
+          "widget": "knob"
+        },
+        {
+          "param": "Shift <",
+          "widget": "switch"
+        },
+        {
+          "param": "Shift >",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
       "name": "1-4",
       "background": "bg_steps1.png",
       "controls": [

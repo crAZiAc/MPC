@@ -23,6 +23,16 @@
 //     Steps 1..16, Rate 1/8, 1/16, 1/16T, 1/32, Swing 50..75 % (MPC style; 50 = straight).
 //     Gate is half a step, except into a Tie or out of a Slide step, where it stays open.
 //
+//   WRITE (easier pattern entry)
+//     Step Rec  turn it on and play pads/keys: each note is written into the next step (Rec Step shows
+//               which) and the pointer moves on, wrapping after the last step. Hit hard (velocity >=
+//               Acc Vel) = Accent; hold the previous key while playing the next = Slide on the previous
+//               step. The Rest and Tie buttons write a rest / tie. You hear each note as you enter it.
+//     Generate  writes a new random pattern in the chosen Scale (from C1; the key you play transposes it)
+//               with Density (notes vs rests), Acc Prob, Slide Prob and a 1- or 2-octave Range.
+//     Shift < / Shift >  rotate the pattern (the first Steps steps) one step left / right.
+//   These are ordinary parameters the plugin writes itself, so the result is saved with the project.
+//
 //   PLAY MODES
 //     Pattern  the sequencer plays. While the MPC transport runs it locks to the song position (step 1
 //              on the bar); with the transport stopped, holding a pad runs the pattern from step 1.
@@ -41,6 +51,7 @@
 #include "dsp/oscillator.h"
 #include "dsp/adsr.h"
 #include "dsp/smoother.h"
+#include "dsp/noise.h"
 
 #include <string>
 #include <vector>
@@ -146,7 +157,10 @@ public:
         kDrive, kSlideTime, kAccVel,
         kPlayMode, kSteps, kRate, kSwing,
         kStepBase,                                        // then 16 x {Note, Mode, Accent, Slide}
-        kNumParams = kStepBase + kNumSteps * kStepParams
+        // --- WRITE page (appended in v1.1) ---
+        kRec = kStepBase + kNumSteps * kStepParams, kRecPos, kRest, kTie,
+        kGenerate, kScale, kDensity, kRange, kAccProb, kSlideProb, kShiftL, kShiftR,
+        kNumParams
     };
     static int stepParam(int step, int field) { return kStepBase + step * kStepParams + field; }
 
@@ -156,7 +170,7 @@ public:
         i.name         = "303";
         i.vendor       = "crAZiAc";                      // must match plugin.json "manufacturer"
         i.uniqueId     = MPC_FOURCC('C', 'I', 'e', 'l');  // must match plugin.json "uid"
-        i.version      = 1000;
+        i.version      = 1100;
         i.isInstrument = true;
         i.numInputs    = 0;
         i.numOutputs   = 2;
@@ -197,6 +211,19 @@ public:
             addParam(boolParam (("a" + n).c_str(), ("Accent " + n).c_str(), d.accent));
             addParam(boolParam (("s" + n).c_str(), ("Slide " + n).c_str(), d.slide));
         }
+        // --- write page: step record, generator, shift (momentary buttons reset themselves) -----
+        addParam(boolParam ("rec",      "Step Rec",   false));
+        addParam(intParam  ("recpos",   "Rec Step",   1, kNumSteps, 1));
+        addParam(boolParam ("wrest",    "Rest",       false));
+        addParam(boolParam ("wtie",     "Tie",        false));
+        addParam(boolParam ("gen",      "Generate",   false));
+        addParam(choiceParam("scale",   "Scale",      {"Minor", "Phrygian", "Dorian", "Blues", "Min Penta", "Chromatic"}, 0));
+        addParam(floatParam("density",  "Density",    10.0f, 100.0f, 75.0f, "%", 0));
+        addParam(choiceParam("range",   "Range",      {"1 Oct", "2 Oct"}, 1));
+        addParam(floatParam("accprob",  "Acc Prob",    0.0f, 100.0f, 30.0f, "%", 0));
+        addParam(floatParam("slideprob","Slide Prob",  0.0f, 100.0f, 25.0f, "%", 0));
+        addParam(boolParam ("shiftl",   "Shift <",    false));
+        addParam(boolParam ("shiftr",   "Shift >",    false));
         if (numParams() != kNumParams)
             mpc::log("303: parameter count mismatch (%d vs %d)", numParams(), (int)kNumParams);
 
@@ -250,8 +277,11 @@ public:
         float* L = ctx.outputs[0];
         float* R = ctx.numOutputs > 1 ? ctx.outputs[1] : nullptr;
 
-        const bool patternMode = (playMode_ == 1);
-        if (playMode_ != lastMode_) { gateOff(); currentStep_ = -1; lastIndex_ = -1; numHeld_ = 0; freeRunning_ = false; lastMode_ = playMode_; }
+        handleWriteButtons();
+        // Step Rec takes over: the pattern does not run while you record; notes are auditioned as in MIDI mode.
+        const bool patternMode = (playMode_ == 1) && !rec_;
+        const int modeKey = playMode_ + (rec_ ? 2 : 0);
+        if (modeKey != lastMode_) { gateOff(); currentStep_ = -1; lastIndex_ = -1; numHeld_ = 0; freeRunning_ = false; lastMode_ = modeKey; }
 
         // Clock for this block.
         const double bpm = (ctx.transport.tempoValid && ctx.transport.bpm > 1.0) ? ctx.transport.bpm : 120.0;
@@ -432,6 +462,7 @@ private:
             }
             const bool accent = e.velocity() >= accVel_;
             const bool legato = (numHeld_ > 0) && gateOpen_;
+            if (rec_) recordNote(n, accent, numHeld_ > 0);
             pushHeld(n);
             if (legato) slideTo(n, accent);               // overlapping notes slide, like a 303 tie+slide
             else trigger(n, accent);
@@ -460,6 +491,112 @@ private:
             bend_ = 2.0f * (float)e.pitchBend() / 8192.0f;   // +-2 semitones
         }
     }
+    // ----- WRITE page ------------------------------------------------------------------------
+    // Momentary buttons (Rest, Tie, Generate, Shift) are switched on by the host and reset here.
+    void handleWriteButtons()
+    {
+        const bool rec = getBool(kRec);
+        if (rec && !rec_) { setAndNotify(kRecPos, 1.0f); lastRecPos_ = -1; }   // recording starts at step 1
+        rec_ = rec;
+        if (getBool(kRest))     { if (rec_) writeStep(kModeRest); setAndNotify(kRest, 0.0f); }
+        if (getBool(kTie))      { if (rec_) writeStep(kModeTie);  setAndNotify(kTie, 0.0f); }
+        if (getBool(kGenerate)) { generate();                     setAndNotify(kGenerate, 0.0f); }
+        if (getBool(kShiftL))   { rotate(+1);                     setAndNotify(kShiftL, 0.0f); }
+        if (getBool(kShiftR))   { rotate(-1);                     setAndNotify(kShiftR, 0.0f); }
+        drainNotifications(16);
+    }
+
+    // Step Rec: write a played note into the current step and move on.
+    void recordNote(int n, bool accent, bool legato)
+    {
+        while (n < kNoteLowest) n += 12;                            // fold into C0..C4
+        while (n > kNoteLowest + kNoteCount - 1) n -= 12;
+        const int pos = recPos();
+        if (legato && lastRecPos_ >= 0) setAndNotify(stepParam(lastRecPos_, 3), 1.0f);   // slide into this note
+        setAndNotify(stepParam(pos, 0), (float)(n - kNoteLowest));
+        setAndNotify(stepParam(pos, 1), (float)kModeNote);
+        setAndNotify(stepParam(pos, 2), accent ? 1.0f : 0.0f);
+        setAndNotify(stepParam(pos, 3), 0.0f);
+        advanceRec(pos);
+    }
+    void writeStep(int mode)
+    {
+        const int pos = recPos();
+        setAndNotify(stepParam(pos, 1), (float)mode);
+        setAndNotify(stepParam(pos, 2), 0.0f);
+        setAndNotify(stepParam(pos, 3), 0.0f);
+        advanceRec(pos);
+    }
+    int recPos() const { return clamp(getInt(kRecPos) - 1, 0, numSteps_ - 1); }
+    void advanceRec(int pos)
+    {
+        lastRecPos_ = pos;
+        setAndNotify(kRecPos, (float)((pos + 1) % numSteps_ + 1));
+    }
+
+    // Generate: a random acid line in the chosen scale.
+    void generate()
+    {
+        static const int kScales[6][12] = {
+            {0, 2, 3, 5, 7, 8, 10, -1}, {0, 1, 3, 5, 7, 8, 10, -1}, {0, 2, 3, 5, 7, 9, 10, -1},
+            {0, 3, 5, 6, 7, 10, -1},    {0, 3, 5, 7, 10, -1},        {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}};
+        const int* scale = kScales[clamp(getInt(kScale), 0, 5)];
+        int degrees = 0;
+        while (degrees < 12 && scale[degrees] >= 0) ++degrees;
+        const float density = get(kDensity) * 0.01f, accProb = get(kAccProb) * 0.01f, slideProb = get(kSlideProb) * 0.01f;
+        const bool twoOct = getInt(kRange) == 1;
+        rng_.reseed(rng_.next() ^ (uint32_t)(genCount_++ * 2654435761u));
+
+        int mode[kNumSteps];
+        for (int s = 0; s < kNumSteps; ++s)
+        {
+            if (s == 0 || rng_.nextFloat() < density) mode[s] = kModeNote;
+            else mode[s] = (mode[s - 1] != kModeRest && rng_.nextFloat() < 0.25f) ? kModeTie : kModeRest;
+        }
+        for (int s = 0; s < kNumSteps; ++s)
+        {
+            // Root-heavy, with octave jumps: the classic acid shape.
+            int semi = rng_.nextFloat() < 0.35f ? 0 : scale[rng_.next() % (uint32_t)degrees];
+            if (twoOct && rng_.nextFloat() < 0.3f) semi += 12;
+            const bool noteNext = mode[(s + 1) % kNumSteps] == kModeNote;
+            setAndNotify(stepParam(s, 0), (float)(12 + semi));       // index 12 = C1
+            setAndNotify(stepParam(s, 1), (float)mode[s]);
+            setAndNotify(stepParam(s, 2), (mode[s] == kModeNote && rng_.nextFloat() < accProb) ? 1.0f : 0.0f);
+            setAndNotify(stepParam(s, 3), (mode[s] != kModeRest && noteNext && rng_.nextFloat() < slideProb) ? 1.0f : 0.0f);
+        }
+    }
+
+    // Shift: rotate the first Steps steps; dir +1 = left (step 2 becomes step 1).
+    void rotate(int dir)
+    {
+        const int n = numSteps_;
+        if (n < 2) return;
+        float tmp[kNumSteps][kStepParams];
+        for (int s = 0; s < n; ++s)
+            for (int f = 0; f < kStepParams; ++f) tmp[s][f] = get(stepParam((s + dir + n) % n, f));
+        for (int s = 0; s < n; ++s)
+            for (int f = 0; f < kStepParams; ++f) setAndNotify(stepParam(s, f), tmp[s][f]);
+    }
+
+    // Writes a parameter and queues a host notification (sent a few per block, so the MPC screen follows).
+    void setAndNotify(int i, float plain)
+    {
+        set(i, plain);
+        if (!notifyPending_[i] && numNotify_ < kNumParams) { notifyPending_[i] = true; notifyQueue_[numNotify_++] = i; }
+    }
+    void drainNotifications(int maxCount)
+    {
+        int sent = 0;
+        while (sent < maxCount && notifyHead_ < numNotify_)
+        {
+            const int i = notifyQueue_[notifyHead_++];
+            notifyPending_[i] = false;
+            notifyHostParameterChanged(i);
+            ++sent;
+        }
+        if (notifyHead_ >= numNotify_) notifyHead_ = numNotify_ = 0;
+    }
+
     void pushHeld(int n)
     {
         removeHeld(n);
@@ -544,6 +681,15 @@ private:
     long long currentStep_ = -1;
     bool freeRunning_ = false, wasPlaying_ = false;
     double freePpq_ = 0.0;
+
+    // write page state
+    bool rec_ = false;
+    int lastRecPos_ = -1;
+    Xorshift32 rng_{0x303303u};
+    uint32_t genCount_ = 1;
+    int notifyQueue_[kNumParams] = {0};
+    bool notifyPending_[kNumParams] = {false};
+    int numNotify_ = 0, notifyHead_ = 0;
 };
 
 // Original patterns (C1 = MIDI 36; A = accent, S = slide, - = rest, ~ = tie).
