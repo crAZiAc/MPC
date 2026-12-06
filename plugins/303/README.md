@@ -68,6 +68,10 @@ no Roland logos or artwork are used.)
   and toggle film strips under the UI kit's own names, which `build.py` copies
   over the kit files. The layout and Q-Link mapping stay exactly as `gen_ui.py`
   generates them.
+- The switch keys and their captions (MIDI / Pattern, Saw / Square, the rates,
+  Note / Tie / Rest) are painted into the backgrounds, and the `seg*` images only
+  add the LED and the pressed shading. The MPC does not show the caption labels
+  that `gen_ui.py` places over segment buttons.
 - If you change pages or rows in `ui.json`, update `PAGES` in `make_skin.py` and
   run `python plugins/303/skin/make_skin.py` (`--pages` also writes full-size
   previews to `build/skin-preview/`).

@@ -4,7 +4,9 @@
 Writes into plugins/303/assets/ (build.py copies assets/ into "Plugin Skins/"):
   bg_voice.png, bg_seq.png, bg_steps1..4.png   1280 x 628 page backgrounds (silver brushed panel)
   knob_uni.png, knob_bi.png                    90 x 90 film strips, 127 frames (black knob, white pointer)
-  seg2/3/4_on.png, seg2/3/4_off.png            segment switches: light-grey keys, red LED when selected
+  seg2/3/4_on.png, seg2/3/4_off.png            segment switch overlays: red LED (lit when selected), pressed shading.
+                                               The keys and their captions are painted into the backgrounds, because
+                                               the MPC does not show gen_ui.py's caption labels over the buttons.
   toggle_on.png, toggle_off.png                64 x 32 step key with a red LED (Accent / Slide)
 
 The images keep the UI kit's file names, sizes and frame counts, so tools/gen_ui.py lays the pages out exactly
@@ -14,7 +16,7 @@ SLOT_Y below must match tools/gen_ui.py) and must match the page order and rows 
   python plugins/303/skin/make_skin.py            # assets + skin/preview.png
   python plugins/303/skin/make_skin.py --pages    # also full-size per-page previews in build/skin-preview/
 
-The preview composites the controls at their default values from build/params.json (run a build first);
+Needs build/params.json (run a build first): it gives the switch captions and the preview's default values;
 it approximates the MPC's own label fonts, so text there is close but not exact.
 
 Needs Pillow. Uses Bahnschrift (Windows) when present, else Arial Bold / DejaVu Sans; the committed PNGs are
@@ -256,10 +258,36 @@ def band(d, page):
         keyboard(d, 820, y0 + 36)
 
 
-def render_page(page):
+def switch_keys(d, page_spec, params):
+    """Paints every segment switch's keys and their captions into the page art.
+
+    The MPC does not show the caption labels gen_ui.py puts over segment buttons, so the captions live in the
+    background instead; the seg*_on / seg*_off images only add the LED and the pressed shading on top.
+    """
+    by_name = {p["name"].lower(): p for p in params}
+    f_cap = font(sc(19), "SemiBold")
+    for i, ctl in enumerate(page_spec["controls"]):
+        if not isinstance(ctl, dict) or ctl.get("widget") != "switch":
+            continue
+        p = by_name[ctl["param"].lower()]
+        if p.get("kind") == "bool" or len(p.get("choices") or []) < 2:
+            continue                                   # toggles carry no caption
+        width, xs = SEGMENTS[len(p["choices"])]
+        row, col = divmod(i, 4)
+        for choice, sx in zip(p["choices"], xs):
+            x0, y0 = SLOT_X[col] + sx, SLOT_Y[row] + 54
+            rrect(d, x0, y0, x0 + width - 0.5, y0 + 39.5, 4, fill=(30, 30, 30))
+            rrect(d, x0 + 1, y0 + 1, x0 + width - 1.5, y0 + 37.5, 3, fill=KEY_LIGHT)
+            line(d, [(x0 + 4, y0 + 2), (x0 + width - 5, y0 + 2)], (250, 250, 248), 1)
+            draw_text(d, sc(x0 + width / 2), sc(y0 + 16), choice, f_cap, INK, sc(0.5), "center")
+
+
+def render_page(page, page_spec=None, params=None):
     base = brushed_panel()
     art = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
     d = ImageDraw.Draw(art)
+    if page_spec is not None:
+        switch_keys(d, page_spec, params)
     f_title = font(sc(15), "Bold")
     for r, title in enumerate(page["rows"]):
         chip = INK
@@ -358,6 +386,20 @@ def key_image(w, h, on, led="top"):
     return img.resize((w, h), Image.LANCZOS)
 
 
+def seg_overlay(w, h, on):
+    """Drawn over a key painted in the background: the LED, plus a pressed (darker) face when selected."""
+    img = Image.new("RGBA", (w * KS, h * KS), (0, 0, 0, 0))
+    d = ImageDraw.Draw(img)
+    if on:
+        d.rounded_rectangle([1 * KS, 1 * KS, w * KS - 1 - 1 * KS, h * KS - 1 - 2 * KS], radius=3 * KS,
+                            fill=(0, 0, 0, 34))
+    lw = min(26, w - 16)
+    x0 = (w - lw) / 2
+    d.rounded_rectangle([x0 * KS, 4 * KS, (x0 + lw) * KS, 8 * KS], radius=2 * KS,
+                        fill=(LED_ON if on else LED_OFF) + (255,))
+    return img.resize((w, h), Image.LANCZOS)
+
+
 def strip(frames_fn, n=127):
     frames = [frames_fn(i / (n - 1)) for i in range(n)]
     w, h = frames[0].size
@@ -376,7 +418,6 @@ def preview_page(bg, page_spec, params, images):
     d = ImageDraw.Draw(img)
     by_name = {p["name"].lower(): p for p in params}
     f_name, f_val = ui_font(23), ui_font(27, bold=True)
-    f_seg = ui_font(19)
     for i, ctl in enumerate(page_spec["controls"]):
         if not isinstance(ctl, dict):
             continue
@@ -405,7 +446,6 @@ def preview_page(bg, page_spec, params, images):
                 d.text((x + 15, y + 8), p["name"], font=ui_font(21), fill=MUTED)
                 for ci, (choice, sx) in enumerate(zip(choices, xs)):
                     img.alpha_composite(images["seg%d_%s" % (n, "on" if ci == sel else "off")], (x + sx, y + 54))
-                    d.text((x + sx + width / 2, y + 54 + 22), choice, font=f_seg, fill=TEXT, anchor="mm")
     used = [i for i, c in enumerate(page_spec["controls"]) if isinstance(c, dict) and i < 4]
     if used:
         x0, x1 = SLOT_X[min(used)] - 10, SLOT_X[max(used)] + SLOT_W + 10
@@ -431,22 +471,21 @@ def main():
         "toggle_off": key_image(64, 32, False, led="centre"),
     }
     for n, (width, _xs) in SEGMENTS.items():
-        images["seg%d_on" % n] = key_image(width, 40, True)
-        images["seg%d_off" % n] = key_image(width, 40, False)
+        images["seg%d_on" % n] = seg_overlay(width, 40, True)
+        images["seg%d_off" % n] = seg_overlay(width, 40, False)
     for name, img in images.items():
         img.save(os.path.join(args.assets, name + ".png"), optimize=True)
+    params_path = os.path.join(PROJECT, "build", "params.json")
+    if not os.path.isfile(params_path):
+        sys.exit("make_skin: no build/params.json yet; build the plugin once first (the switch captions need it)")
+    params = json.load(open(params_path, encoding="utf-8"))["params"]
     backgrounds = {}
-    for page in PAGES:
-        bg = render_page(page)
+    for page, spec in zip(PAGES, ui["pages"]):
+        bg = render_page(page, spec, params)
         backgrounds[page["key"]] = bg
         bg.save(os.path.join(args.assets, "bg_%s.png" % page["key"]), optimize=True)
     print("make_skin: wrote %d files to %s" % (len(images) + len(PAGES), args.assets))
 
-    params_path = os.path.join(PROJECT, "build", "params.json")
-    if not os.path.isfile(params_path):
-        print("make_skin: no build/params.json yet; build the plugin once to get a preview")
-        return
-    params = json.load(open(params_path, encoding="utf-8"))["params"]
     shots = [preview_page(backgrounds[p["key"]], spec, params, images) for p, spec in zip(PAGES, ui["pages"])]
     if args.pages:
         out_dir = os.path.join(PROJECT, "build", "skin-preview")
