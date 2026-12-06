@@ -1,5 +1,11 @@
 MPC Plugin SDK
 ==============
+
+> **crAZiAc's copy of the MPC Plugin SDK.** My plugins live in [plugins/](plugins/)
+> (start with [Hoover](plugins/Hoover/)); that README also explains how to make new
+> effects and instruments here. The SDK itself is by inMusic Brands, Inc. (MIT):
+> https://github.com/inmusic-software/mpc-plugin-builder-sdk
+
 ![Akai Professional](docs/akaipro.png)
 
 This SDK allows you to build instrument and effect plugins for Akai MPC standalone hardware from a plain-language description using an AI coding agent, and install it directly onto your MPC. It writes C++ that you never have to read if you do not want to.

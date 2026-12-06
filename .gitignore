@@ -5,9 +5,8 @@ dist/
 # Locally installed toolchain helpers (zig venv, host_sim binary, docker marker)
 .sdk-tools/
 
-# Users' own plugin projects live here; the SDK repo only tracks the placeholder
-plugins/*
-!plugins/.gitkeep
+# Plugin projects in plugins/ ARE tracked in this repo (crAZiAc's plugins);
+# their build/ and dist/ folders stay ignored by the rules above.
 
 # Python
 __pycache__/
@@ -16,3 +15,6 @@ __pycache__/
 # OS cruft
 .DS_Store
 Thumbs.db
+
+# Stray file Git Bash creates when a tool redirects to the Windows NUL device
+NUL

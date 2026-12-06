@@ -1,0 +1,17 @@
+{
+  "name": "Hoover",
+  "manufacturer": "crAZiAc",
+  "version": "1.0.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "COHn",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/hoover-arm32.so",
+  "file64": "VST/hoover-arm64.so",
+  "description": "Hoover: the Roland Alpha Juno 'What the...' rave stab (Dominator / Mentasm). A 6-voice detuned saw + pulse + sub synth with pitch-dive, glide, resonant filter and stereo chorus.",
+  "author": "crAZiAc",
+  "url": "",
+  "license": "MIT"
+}
