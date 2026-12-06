@@ -37,6 +37,26 @@ Vib**). Pitch bend range is set by **Bend Rng**.
 
 Parameter **0 is Volume** (the host nudges it harmlessly on load).
 
+## Skin
+
+An 80s polysynth front panel in the spirit of the Alpha Juno-2: black panel,
+white silkscreen section frames, a green 16 × 2 dot-matrix LCD and LED row
+showing the current page, a ribbed data dial, printed envelope and pitch-bend
+diagrams, ribbed knobs and slider-cap faders. (An homage; no Roland logos or
+artwork are used.)
+
+![skin preview](skin/preview.png)
+
+- `skin/make_skin.py` draws everything (Pillow) into `assets/`: one background
+  per page (`bg_*.png`, referenced from `ui.json`) and the knob/fader film strips.
+- The film strips use the UI kit's own names and sizes (`knob_uni.png`,
+  `knob_bi.png`, `fader_h_uni.png`). `build.py` copies `assets/` over the kit
+  files, so `gen_ui.py`'s layout and Q-Link mapping stay exactly as generated.
+- If you change pages or rows in `ui.json`, update `PAGES` in `make_skin.py` and
+  run `python plugins/Hoover/skin/make_skin.py` (`--pages` also writes full-size
+  previews to `build/skin-preview/`).
+- The "DATA ENTRY" dial, LCD and LEDs are artwork only; they do not respond to touch.
+
 ## Built-in programs
 
 1. **Dominator** — the classic: big dive, long sustain, wide chorus.
