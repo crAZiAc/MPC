@@ -75,6 +75,8 @@ PAGES = [
 ]
 LED_LABELS = ["DCO", "PITCH", "VCF", "VCA", "CHORUS"]
 LCD_LINE1 = "HOOVER   6-VOICE"
+CREDIT = ("Shout out to Eric Persing, who was the originator of the Alpha Juno sound "
+          "that this is based upon.")
 
 # --- fonts -------------------------------------------------------------------------------------
 _FONT_CACHE = {}
@@ -382,6 +384,9 @@ def band(d, glow, page):
     leds(d, glow, page["led"])
     # Data dial.
     data_dial(d, 1080, 470, 86)
+    # Credit line along the bottom of the band, on every page.
+    line(d, [(40, 596), (W - 40, 596)], LINE_DIM, 1)
+    draw_text(d, sc(W / 2), sc(606), CREDIT, font(sc(13), "SemiBold"), GREY, sc(1.2), "center")
 
 
 def render_page(page):
