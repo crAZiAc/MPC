@@ -6,6 +6,7 @@ this repository is built on.
 | Plugin | Kind | What it is |
 |---|---|---|
 | [Hoover](Hoover/) | Instrument | The Roland Alpha Juno "What the..." rave Hoover (*Dominator*, *Mentasm*): detuned saw stack, PWM pulse, sub, pitch bend into every note, glide, resonant filter, stereo chorus. 5 presets. |
+| [303](303/) | Instrument | A Roland TB-303 style acid bass line: saw/square VCO, squelchy 4-pole ladder filter, env mod, decay, accent (that builds up), slide, drive, plus a 16-step sequencer (note / tie / rest, accent, slide) synced to the MPC transport, or play it from pads. Step recording from pads, random pattern generator. Silver panel skin. 12 presets, including Josh Wink and Joey Beltram style patterns. |
 
 ## Making a new plugin
 

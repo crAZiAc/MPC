@@ -1,0 +1,17 @@
+{
+  "name": "303",
+  "manufacturer": "crAZiAc",
+  "version": "1.1.0",
+  "format": "vst2",
+  "kind": "instrument",
+  "uid": "CIel",
+  "numInputs": 0,
+  "numOutputs": 2,
+  "category": "Synth",
+  "file32": "VST/303-arm32.so",
+  "file64": "VST/303-arm64.so",
+  "description": "303: an acid bass line synthesizer with a built-in 16-step sequencer (note, tie, rest, accent, slide), synced to the MPC transport. Saw/square VCO, resonant 4-pole filter, env mod, decay, accent, slide and drive.",
+  "author": "crAZiAc",
+  "url": "",
+  "license": "MIT"
+}

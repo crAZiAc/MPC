@@ -1,0 +1,437 @@
+{
+  "kit": "mono",
+  "qlinkGroups": "rows",
+  "pages": [
+    {
+      "name": "VOICE",
+      "background": "bg_voice.png",
+      "controls": [
+        {
+          "param": "Cutoff",
+          "widget": "knob"
+        },
+        {
+          "param": "Resonance",
+          "widget": "knob"
+        },
+        {
+          "param": "Env Mod",
+          "widget": "knob"
+        },
+        {
+          "param": "Decay",
+          "widget": "knob"
+        },
+        {
+          "param": "Tuning",
+          "widget": "knob",
+          "polarity": "bipolar"
+        },
+        {
+          "param": "Waveform",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent",
+          "widget": "knob"
+        },
+        {
+          "param": "Volume",
+          "widget": "knob"
+        },
+        {
+          "param": "Drive",
+          "widget": "knob"
+        },
+        {
+          "param": "Slide Time",
+          "widget": "knob"
+        },
+        {
+          "param": "Acc Vel",
+          "widget": "knob"
+        },
+        "empty"
+      ]
+    },
+    {
+      "name": "SEQ",
+      "background": "bg_seq.png",
+      "controls": [
+        {
+          "param": "Play Mode",
+          "widget": "switch"
+        },
+        {
+          "param": "Steps",
+          "widget": "knob"
+        },
+        {
+          "param": "Rate",
+          "widget": "switch"
+        },
+        {
+          "param": "Swing",
+          "widget": "knob"
+        }
+      ]
+    },
+    {
+      "name": "WRITE",
+      "background": "bg_write.png",
+      "controls": [
+        {
+          "param": "Step Rec",
+          "widget": "switch"
+        },
+        {
+          "param": "Rec Step",
+          "widget": "knob"
+        },
+        {
+          "param": "Rest",
+          "widget": "switch"
+        },
+        {
+          "param": "Tie",
+          "widget": "switch"
+        },
+        {
+          "param": "Generate",
+          "widget": "switch"
+        },
+        {
+          "param": "Scale",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Density",
+          "widget": "knob"
+        },
+        {
+          "param": "Range",
+          "widget": "switch"
+        },
+        {
+          "param": "Acc Prob",
+          "widget": "knob"
+        },
+        {
+          "param": "Slide Prob",
+          "widget": "knob"
+        },
+        {
+          "param": "Shift <",
+          "widget": "switch"
+        },
+        {
+          "param": "Shift >",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "1-4",
+      "background": "bg_steps1.png",
+      "controls": [
+        {
+          "param": "Note 1",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 1",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 1",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 1",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 2",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 2",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 2",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 2",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 3",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 3",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 3",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 3",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 4",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 4",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 4",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 4",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "5-8",
+      "background": "bg_steps2.png",
+      "controls": [
+        {
+          "param": "Note 5",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 5",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 5",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 5",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 6",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 6",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 6",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 6",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 7",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 7",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 7",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 7",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 8",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 8",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 8",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 8",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "9-12",
+      "background": "bg_steps3.png",
+      "controls": [
+        {
+          "param": "Note 9",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 9",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 9",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 9",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 10",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 10",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 10",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 10",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 11",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 11",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 11",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 11",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 12",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 12",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 12",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 12",
+          "widget": "switch"
+        }
+      ]
+    },
+    {
+      "name": "13-16",
+      "background": "bg_steps4.png",
+      "controls": [
+        {
+          "param": "Note 13",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 13",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 13",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 13",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 14",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 14",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 14",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 14",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 15",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 15",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 15",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 15",
+          "widget": "switch"
+        },
+        {
+          "param": "Note 16",
+          "widget": "knob",
+          "overlay": "menu"
+        },
+        {
+          "param": "Mode 16",
+          "widget": "switch"
+        },
+        {
+          "param": "Accent 16",
+          "widget": "switch"
+        },
+        {
+          "param": "Slide 16",
+          "widget": "switch"
+        }
+      ]
+    }
+  ],
+  "style": {
+    "background": "ff161616",
+    "accent": "ffe0301e",
+    "text": "ff111111",
+    "muted": "ff3a3a3a"
+  }
+}
